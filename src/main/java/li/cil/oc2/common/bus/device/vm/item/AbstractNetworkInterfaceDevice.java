@@ -2,10 +2,12 @@
 
 package li.cil.oc2.common.bus.device.vm.item;
 
+import com.google.common.eventbus.Subscribe;
 import li.cil.oc2.api.bus.device.ItemDevice;
 import li.cil.oc2.api.bus.device.vm.VMDevice;
 import li.cil.oc2.api.bus.device.vm.VMDeviceLoadResult;
 import li.cil.oc2.api.bus.device.vm.context.VMContext;
+import li.cil.oc2.api.bus.device.vm.event.VMResumedRunningEvent;
 import li.cil.oc2.api.capabilities.NetworkInterface;
 import li.cil.oc2.common.bus.device.util.IdentityProxy;
 import li.cil.oc2.common.bus.device.util.OptionalAddress;
@@ -77,9 +79,12 @@ public abstract class AbstractNetworkInterfaceDevice extends IdentityProxy<ItemS
 
         context.getEventBus().register(this);
 
-        isRunning = true;
-
         return VMDeviceLoadResult.success();
+    }
+
+    @Subscribe
+    public void handleResumedRunningEvent(final VMResumedRunningEvent event) {
+        isRunning = true;
     }
 
     @Override
