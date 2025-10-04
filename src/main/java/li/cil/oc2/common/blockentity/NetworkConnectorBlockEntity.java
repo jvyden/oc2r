@@ -8,6 +8,8 @@ import li.cil.oc2.common.config.Config;
 import li.cil.oc2.common.block.NetworkConnectorBlock;
 import li.cil.oc2.common.capabilities.Capabilities;
 import li.cil.oc2.common.item.Items;
+import li.cil.oc2.common.network.NetworkingThread;
+import li.cil.oc2.common.network.TickableNetworkDevice;
 import li.cil.oc2.common.network.Network;
 import li.cil.oc2.common.network.message.NetworkConnectorConnectionsMessage;
 import li.cil.oc2.common.util.*;
@@ -38,7 +40,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 
-public final class NetworkConnectorBlockEntity extends ModBlockEntity implements TickableBlockEntity {
+public final class NetworkConnectorBlockEntity extends ModBlockEntity implements TickableBlockEntity, TickableNetworkDevice {
     public enum ConnectionResult {
         SUCCESS,
         FAILURE,
@@ -190,6 +192,13 @@ public final class NetworkConnectorBlockEntity extends ModBlockEntity implements
                 resolveConnectedInterface(connectedPosition);
             }
         }
+    }
+
+    @Override
+    public void networkTick() {
+        if (level == null) {
+            return;
+        }
 
         final NetworkInterface source = adjacentInterface.orElse(NullNetworkInterface.INSTANCE);
 
@@ -288,8 +297,16 @@ public final class NetworkConnectorBlockEntity extends ModBlockEntity implements
     }
 
     @Override
+    protected void loadServer() {
+        super.loadServer();
+        NetworkingThread.addDevice(this);
+    }
+
+    @Override
     protected void unloadServer(final boolean isRemove) {
         super.unloadServer(isRemove);
+
+        NetworkingThread.removeDevice(this);
 
         if (isRemove) {
             // When we're being removed we want to break the actual link to any connected

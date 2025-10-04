@@ -7,6 +7,7 @@ import li.cil.oc2.common.inet.InternetManagerImpl;
 import li.cil.oc2.common.integration.IMC;
 import li.cil.oc2.common.integration.Integrations;
 import li.cil.oc2.common.network.Network;
+import li.cil.oc2.common.network.NetworkingThread;
 import li.cil.oc2.common.util.ServerScheduler;
 import li.cil.oc2.common.vxlan.TunnelManager;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -22,5 +23,6 @@ public final class CommonSetup {
         RPCMethodParameterTypeAdapters.initialize();
         ServerScheduler.initialize();
         TunnelManager.initialize();
+        NetworkingThread.initialize();
     }
 }

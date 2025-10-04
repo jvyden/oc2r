@@ -9,6 +9,7 @@ public class AdminSpec {
     // ROOT //
     public final ForgeConfigSpec.ConfigValue<String> fakePlayerUUID;
     // NETWORK //
+    public final ForgeConfigSpec.DoubleValue networkTickIntervalMs;
     public final ForgeConfigSpec.IntValue projectorAverageMaxBytesPerSecond;
     // VIRTUAL NETWORK //
     public final ForgeConfigSpec.IntValue ethernetFrameTimeToLive;
@@ -19,6 +20,9 @@ public class AdminSpec {
             .define("fakePlayerUUID", "e39dd9a7-514f-4a2d-aa5e-b6030621416d");
 
         builder.push("network");
+
+        networkTickIntervalMs = builder.comment("The interval to process virtual ethernet frames at, in milliseconds")
+            .defineInRange("networkTickIntervalMs", 2.5f, 0.1f, 1000f);
 
         projectorAverageMaxBytesPerSecond = builder.comment("The maximum number of bytes a projector will send per second on average")
             .defineInRange("projectorAverageMaxBytesPerSecond", 160*1024, 0, Integer.MAX_VALUE);
@@ -38,6 +42,7 @@ public class AdminSpec {
 
     public void loadValues() {
         Config.fakePlayerUUID = UUID.fromString(fakePlayerUUID.get());
+        Config.networkTickIntervalMs = networkTickIntervalMs.get().floatValue();
         Config.projectorAverageMaxBytesPerSecond = projectorAverageMaxBytesPerSecond.get();
         Config.ethernetFrameTimeToLive = ethernetFrameTimeToLive.get();
         Config.hubEthernetFramesPerTick = ethernetFrameTimeToLive.get();

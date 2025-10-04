@@ -55,6 +55,8 @@ public final class Config {
     public static int ethernetFrameTimeToLive = 12;
     public static int hubEthernetFramesPerTick = 32;
 
+    public static float networkTickIntervalMs = 2.5f;
+
     public static boolean enable = false;
     public static String remoteHost = "::1";
     public static int remotePort = 4789;
