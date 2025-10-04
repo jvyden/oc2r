@@ -102,14 +102,14 @@ public abstract class AbstractBlockStorageDevice<TBlock extends BlockDevice, TId
         closeDevice();
 
         if (blobHandle != null) {
-            if (AsyncConfig.SERVER.asyncStorageOperations.get()) {
-                BlobStorage.closeAsync(blobHandle).exceptionally(e -> {
-                    LOGGER.error("Error closing blob asynchronously: " + blobHandle, e);
-                    return null;
-                });
-            } else {
+//            if (AsyncConfig.SERVER.asyncStorageOperations.get()) {
+//                BlobStorage.closeAsync(blobHandle).exceptionally(e -> {
+//                    LOGGER.error("Error closing blob asynchronously: " + blobHandle, e);
+//                    return null;
+//                });
+//            } else {
                 BlobStorage.close(blobHandle);
-            }
+//            }
         }
     }
 
